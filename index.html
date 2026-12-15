@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anatolii Volik</title>
-<meta name="claude:search" content="A personal resume website for an Unreal Engine developer and technical artist. Visitors read a summary, key figures, work experience, selected technical projects, skills, education and contact details. It opens on a dark green poster with an illustrated game scene of color-coded turrets firing at blocks. Also known as a CV page, portfolio site or developer profile.">
+<meta name="claude:search" content="A personal resume website for an Unreal Engine developer and technical artist. Visitors read a summary, key figures, work experience, selected technical projects, skills, education and contact details. It opens on a dark green poster with an illustrated scene of a large object field where only objects near a moving player switch on. Also known as a CV page, portfolio site or developer profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -57,22 +57,25 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--mint)}
    <div class="chips"><span>Flumet, France</span><span>Authorized to work in France</span><span>Open to remote &amp; on-site</span></div>
    <div class="btns"><a class="btn" href="#contact">Contact me</a><a class="btn alt" href="#projects">See projects</a></div>
   </div>
-  <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Illustration of a game scene: color-coded turrets fire beams at matching colored blocks, with particle bursts where blocks break">
+  <svg class="scene" id="scene" viewBox="0 0 600 440" role="img" aria-label="Illustration of a large field of objects: only the objects near a moving player are switched on and lit, the rest stay dormant, with a frame-rate readout">
    <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b33"/><stop offset="1" stop-color="#122722"/></linearGradient>
-    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21443a"/><stop offset="1" stop-color="#173029"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b33"/><stop offset="1" stop-color="#0f211c"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#5fd3b0" stop-opacity=".35"/><stop offset="1" stop-color="#5fd3b0" stop-opacity="0"/></radialGradient>
    </defs>
    <rect width="600" height="440" fill="url(#sky)"/>
-   <g opacity=".18" stroke="#5fd3b0" stroke-width="1">
-    <path d="M0 330 L600 330 M0 370 L600 370 M0 410 L600 410"/>
-    <path d="M100 300 L40 440 M200 300 L170 440 M300 300 L300 440 M400 300 L430 440 M500 300 L560 440"/>
+   <circle id="halo" cx="300" cy="220" r="120" fill="url(#glow)"/>
+   <circle id="ring" cx="300" cy="220" r="110" fill="none" stroke="#5fd3b0" stroke-width="1.5" stroke-dasharray="6 6" opacity=".7"/>
+   <g id="field"></g>
+   <g id="player"><ellipse cx="0" cy="10" rx="13" ry="5" fill="#0b1513" opacity=".5"/><circle r="11" fill="#ff5a3c"/><circle cx="-3" cy="-4" r="4" fill="#fff" opacity=".45"/></g>
+   <g font-family="Archivo,Inter,sans-serif">
+    <rect x="430" y="18" width="150" height="58" rx="10" fill="#0b1513" opacity=".75"/>
+    <text x="446" y="42" fill="#a9b8b2" font-size="13" font-family="Inter,sans-serif">Viewport</text>
+    <text id="fps" x="446" y="66" fill="#ffc93c" font-size="24" font-weight="800">144 FPS</text>
+    <rect x="20" y="18" width="190" height="58" rx="10" fill="#0b1513" opacity=".75"/>
+    <text x="36" y="42" fill="#a9b8b2" font-size="13" font-family="Inter,sans-serif">Active objects</text>
+    <text id="act" x="36" y="66" fill="#5fd3b0" font-size="24" font-weight="800">0 / 0</text>
    </g>
-   <polygon points="0,300 600,300 600,440 0,440" fill="url(#floor)" opacity=".6"/>
-   <g id="blocks"></g>
-   <g id="beams"></g>
-   <g id="turrets"></g>
-   <g id="sparks"></g>
-   <text x="24" y="420" fill="#a9b8b2" font-family="Inter,sans-serif" font-size="13">This is Blast–style turret system · UE5 Blueprint</text>
+   <text x="24" y="422" fill="#a9b8b2" font-family="Inter,sans-serif" font-size="13">Distance-based activation · 200,000+ object scene · UE5</text>
   </svg>
  </div>
 </header>
@@ -275,35 +278,21 @@ const langs=[["Ukrainian","Native",100],["English","B2",70],["Polish","A1",15]];
 document.getElementById('lg').innerHTML=langs.map(([n,l,p])=>`<div><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${l}</span></div>`).join('');
 for(const b of document.querySelectorAll('.copy')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)})}
 const ns='http://www.w3.org/2000/svg';
+const field=document.getElementById('field'),pl=document.getElementById('player'),ring=document.getElementById('ring'),halo=document.getElementById('halo'),act=document.getElementById('act'),fps=document.getElementById('fps');
 const cols=['#ff5a3c','#5fd3b0','#ffc93c','#6fa8ff'];
-const blocks=document.getElementById('blocks'),turrets=document.getElementById('turrets'),beams=document.getElementById('beams'),sparks=document.getElementById('sparks');
-const mk=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
-const grid=[];
-for(let r=0;r<4;r++)for(let c=0;c<8;c++){const x=70+c*58,y=40+r*52,ci=(r*3+c*5)%4;
- const g=mk('g',{},blocks);
- mk('rect',{x:x+4,y:y+6,width:46,height:40,rx:6,fill:'#0b1513',opacity:.5},g);
- mk('rect',{x,y,width:46,height:40,rx:6,fill:cols[ci]},g);
- mk('rect',{x,y,width:46,height:10,rx:5,fill:'#fff',opacity:.22},g);
- grid.push({g,x:x+23,y:y+20,ci,alive:true})}
-const tx=[120,240,360,480];
-tx.forEach((x,i)=>{const g=mk('g',{},turrets);
- mk('ellipse',{cx:x,cy:372,rx:38,ry:10,fill:'#0b1513',opacity:.45},g);
- mk('rect',{x:x-30,y:326,width:60,height:42,rx:10,fill:'#2b4a42'},g);
- mk('rect',{x:x-30,y:326,width:60,height:12,rx:6,fill:'#3d665b'},g);
- mk('circle',{cx:x,cy:322,r:18,fill:cols[i]},g);
- mk('circle',{cx:x-5,cy:316,r:6,fill:'#fff',opacity:.35},g);
- mk('rect',{x:x-5,y:280,width:10,height:36,rx:4,fill:'#e9efe9'},g)});
+const objs=[];
+for(let r=0;r<13;r++)for(let c=0;c<24;c++){const x=22+c*24.5+(r%2)*12,y=96+r*23;const e=document.createElementNS(ns,'rect');
+ e.setAttribute('x',x-5);e.setAttribute('y',y-5);e.setAttribute('width',10);e.setAttribute('height',10);e.setAttribute('rx',2);e.setAttribute('fill','#2b4a42');
+ field.appendChild(e);objs.push({e,x,y,c:cols[(r*7+c*3)%4],on:false})}
+const R=95;
+function frame(t){const k=t/1000,px=300+190*Math.sin(k*.55),py=240+90*Math.sin(k*1.1+.6);
+ pl.setAttribute('transform',`translate(${px.toFixed(1)},${py.toFixed(1)})`);
+ for(const el of [ring,halo]){el.setAttribute('cx',px.toFixed(1));el.setAttribute('cy',py.toFixed(1))}
+ let n=0;for(const o of objs){const on=Math.hypot(o.x-px,o.y-py)<R;if(on)n++;if(on!==o.on){o.on=on;o.e.setAttribute('fill',on?o.c:'#2b4a42');o.e.setAttribute('transform',on?`translate(0,-3)`:'')}}
+ act.textContent=`${n} / ${objs.length}`;
+ fps.textContent=`${142+Math.round(2*Math.sin(k*3))} FPS`}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function burst(b,col){for(let i=0;i<8;i++){const a=i/8*Math.PI*2,d=26+((i*7)%10);mk('circle',{cx:b.x+Math.cos(a)*d,cy:b.y+Math.sin(a)*d,r:3+(i%3),fill:col,opacity:.9},sparks)}}
-function shoot(){beams.innerHTML='';sparks.innerHTML='';
- tx.forEach((x,i)=>{const t=grid.filter(b=>b.alive&&b.ci===i).sort((a,b)=>b.y-a.y)[0];if(!t)return;
-  mk('line',{x1:x,y1:282,x2:t.x,y2:t.y,stroke:cols[i],'stroke-width':4,'stroke-linecap':'round',opacity:.9},beams);
-  mk('line',{x1:x,y1:282,x2:t.x,y2:t.y,stroke:'#fff','stroke-width':1.5,opacity:.7},beams);
-  burst(t,cols[i]);
-  if(!still){t.alive=false;t.g.style.opacity='.12'}});
- if(!grid.some(b=>b.alive))grid.forEach(b=>{b.alive=true;b.g.style.opacity='1'})}
-shoot();
-if(!still)setInterval(shoot,1100);
+if(still)frame(1200);else{const loop=t=>{frame(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
 </script>
 </body>
