@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatolii Volik</title>
+<meta name="claude:search" content="A personal resume website for an Unreal Engine developer and technical artist. Visitors read a summary, key figures, work experience, selected technical projects, skills, education and contact details. It opens on a dark green poster with an illustrated game scene of color-coded turrets firing at blocks. Also known as a CV page, portfolio site or developer profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0f1d1a);--ink:light-dark(#13201c,#e9efe9);--mut:light-dark(#4b5a55,#a9b8b2);--deep:#0f1d1a;--deep2:#173029;--coral:#ff5a3c;--mint:#5fd3b0;--sun:#ffc93c;--card:light-dark(#ffffff,#162924);--line:light-dark(#dcd6ca,#25403a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#e9efe9;border-bottom:1px solid #25403a}
+nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--mint)}
+@media(max-width:640px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><b>Anatolii Volik</b><span class="links" style="display:flex;gap:20px;flex-wrap:wrap"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span></div></nav>
+
+<style>
+.hero{background:var(--deep);color:#e9efe9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.role{font-family:Archivo,sans-serif;font-size:clamp(19px,2.2vw,24px);color:var(--mint);margin:14px 0 18px}
+.hero p{color:#c3d1cb;max-width:58ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{border:1px solid #2f5047;border-radius:999px;padding:5px 12px;font-size:14px;color:#d7e3de}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--coral);color:#1a0d09}
+.btn.alt{background:transparent;color:#e9efe9;border:1px solid #3c6157}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.scene{width:100%;height:auto;display:block;border-radius:18px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1}}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Anatolii Volik</h1>
+   <div class="role">Unreal Engine Developer · Technical Artist</div>
+   <p>I build gameplay systems, rapid prototypes and real-time visuals in Unreal Engine 5, from the first brief to the final captured footage. A year of full-time production in a 10+ person studio, Unreal work since 2022, and a Computer Science degree.</p>
+   <div class="chips"><span>Flumet, France</span><span>Authorized to work in France</span><span>Open to remote &amp; on-site</span></div>
+   <div class="btns"><a class="btn" href="#contact">Contact me</a><a class="btn alt" href="#projects">See projects</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Illustration of a game scene: color-coded turrets fire beams at matching colored blocks, with particle bursts where blocks break">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b33"/><stop offset="1" stop-color="#122722"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21443a"/><stop offset="1" stop-color="#173029"/></linearGradient>
+   </defs>
+   <rect width="600" height="440" fill="url(#sky)"/>
+   <g opacity=".18" stroke="#5fd3b0" stroke-width="1">
+    <path d="M0 330 L600 330 M0 370 L600 370 M0 410 L600 410"/>
+    <path d="M100 300 L40 440 M200 300 L170 440 M300 300 L300 440 M400 300 L430 440 M500 300 L560 440"/>
+   </g>
+   <polygon points="0,300 600,300 600,440 0,440" fill="url(#floor)" opacity=".6"/>
+   <g id="blocks"></g>
+   <g id="beams"></g>
+   <g id="turrets"></g>
+   <g id="sparks"></g>
+   <text x="24" y="420" fill="#a9b8b2" font-family="Inter,sans-serif" font-size="13">This is Blast–style turret system · UE5 Blueprint</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+.stats{background:var(--deep2);color:#e9efe9;padding-block:clamp(24px,3vw,40px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stats b{display:block;font-family:Archivo,sans-serif;font-size:clamp(30px,4vw,44px);color:var(--sun);line-height:1.1}
+.stats span{font-size:15px;color:#c3d1cb}
+@media(max-width:720px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats band" aria-label="Key figures">
+ <div class="wrap">
+  <div><b>60+</b><span>gameplay prototypes &amp; ad creatives for mobile games</span></div>
+  <div><b>50+</b><span>Niagara VFX systems created or adapted</span></div>
+  <div><b>11→144 FPS</b><span>viewport after optimizing a 200,000+ object scene</span></div>
+  <div><b>2022</b><span>working with Unreal Engine since</span></div>
+ </div>
+</section>
+
+<style>
+#experience .job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.when{color:var(--mut);font-size:15px}
+.when strong{display:block;color:var(--ink);font-size:17px;font-family:Archivo,sans-serif}
+.job h3{font-size:24px;margin-bottom:6px}
+.job .sub{color:var(--coral);font-weight:600;margin-bottom:12px}
+.job ul{margin:0;padding-left:20px;max-width:75ch}
+.job li{margin-bottom:6px}
+@media(max-width:720px){#experience .job{grid-template-columns:1fr;gap:8px}}
+</style>
+<section id="experience" class="band">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <div class="job">
+   <div class="when"><strong>Jul 2025 – Jun 2026</strong>Freelance → part-time → full-time</div>
+   <div>
+    <h3>Knopa Studio</h3>
+    <div class="sub">Unreal Engine Developer / Technical Artist</div>
+    <ul>
+     <li>Built 60+ Unreal Engine gameplay prototypes and advertising creatives for mobile games, including mechanics from titles by publishers such as Voodoo and CrazyLabs (Hole.io, This is Blast, Mob Control).</li>
+     <li>Owned the full production cycle on my own: specs and references → gameplay → scene setup → animation → VFX → rendering → final capture and post-production in After Effects.</li>
+     <li>Built gameplay systems mainly in Blueprint with modular managers, interfaces, event dispatchers, timers, gameplay tags and actor components.</li>
+     <li>Optimized a 200,000+ object scene from about 11 FPS to ~144 FPS in the viewport and 45–55 FPS during capture.</li>
+     <li>Created 50+ Niagara effects, a physically responsive Niagara Fluids water simulation and Chaos destruction effects.</li>
+     <li>Wrote an Editor Utility Widget for batch changes of material parents straight from the Content Browser.</li>
+     <li>Worked in a 10+ person team with daily reviews, task planning and peer feedback.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="job">
+   <div class="when"><strong>2022 – 2025</strong>Freelance / independent</div>
+   <div>
+    <h3>Independent projects</h3>
+    <div class="sub">Unreal Engine Developer</div>
+    <ul>
+     <li>Paid project: migrated a beta game prototype from Unity to Unreal Engine and continued its development for about three months.</li>
+     <li>Built personal and collaborative prototypes covering gameplay logic, level setup, assets, animation, VFX and presentation.</li>
+     <li>Created 3D assets and models for game projects, including assets for Roblox.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#projects{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:var(--bg);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.proj .tag{font-size:14px;color:var(--mut)}
+.proj h3{font-size:22px}
+.proj p{margin:0}
+.res{margin-top:auto;padding-top:8px;font-weight:600}
+.res em{font-style:normal;color:var(--coral)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--mint)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+<section id="projects" class="band">
+ <div class="wrap">
+  <h2>Selected technical projects</h2>
+  <div class="grid">
+   <article class="proj">
+    <span class="tag">Unreal Engine 5 · Optimization</span>
+    <h3>Large-scale scene optimization</h3>
+    <p>A 200,000+ object environment that froze the editor. Instancing and consolidation, distance-based activation around the player, visibility, collision and tick culling, on-demand physics, material merging, texture atlases, Nanite and LODs, and a Niagara replacement for heavy UMG updates.</p>
+    <div class="res">Viewport FPS: <em>~11 → ~144</em>
+     <div class="bar" aria-hidden="true"><i style="width:8%;background:var(--coral)"></i></div>
+     <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+    </div>
+   </article>
+   <article class="proj">
+    <span class="tag">Unreal Engine 5 · Blueprint</span>
+    <h3>This is Blast–style turret &amp; block system</h3>
+    <p>Color-coded turrets target matching blocks in dynamic rows and columns. Central block and turret managers, structured data, color-index targeting, event dispatchers, interfaces and tags, configurable firing sequences, block replacement and Niagara, audio and animation feedback.</p>
+    <div class="res">State kept central, actors kept light</div>
+   </article>
+   <article class="proj">
+    <span class="tag">Unreal Engine 5 · Niagara · Chaos</span>
+    <h3>VFX, fluids &amp; destruction</h3>
+    <p>50+ GPU and gameplay particle systems, a 3D Niagara Fluids water simulation that reacts to collisions and physics, and a destructible golden robot whose surface breaks apart under projectile hits, tuned to stay fast enough for real-time capture.</p>
+    <div class="res">Effects built for gameplay feedback</div>
+   </article>
+   <article class="proj">
+    <span class="tag">Unreal Engine 5 · Blueprint / C++</span>
+    <h3>Multiplayer movement prototype</h3>
+    <p>A tank-style multiplayer prototype on Character Movement networking: custom movement, replicated gameplay, client prediction and server correction, and debugging of jitter and rubber-banding under high latency.</p>
+    <div class="res">Client/server, replication, prediction</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.skills h3{font-size:19px;margin-bottom:12px;color:var(--coral)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+.tags span.new{border-color:var(--mint);font-weight:600}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+</style>
+<section id="skills" class="band">
+ <div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="sk"></div>
+ </div>
+</section>
+
+<style>
+#edu{background:var(--deep);color:#e9efe9}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+#edu h2{color:#e9efe9}
+#edu h3{font-size:22px;margin-bottom:4px}
+#edu .sub{color:var(--mint);margin-bottom:14px}
+#edu ul{margin:0;padding-left:20px;color:#c3d1cb}
+#edu li{margin-bottom:6px}
+.lang{display:grid;gap:14px}
+.lang div{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;align-items:center;gap:12px;font-size:15px}
+.lang .bar{background:#25403a}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section id="edu" class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Education</h2>
+   <h3>BSc in Computer Science</h3>
+   <div class="sub">Lviv Polytechnic National University · 2021 – 2025</div>
+   <ul>
+    <li>Defended the bachelor's thesis in English with a score of 95/100.</li>
+    <li>Major course projects scored 91/100 or higher, including 100/100 in the fourth year.</li>
+    <li>1st place in a university project competition with an Unreal Engine landscape and dynamic weather system.</li>
+    <li>From the third year, invited to give guest lectures on Unreal Engine and game development to junior and senior students.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Languages</h2>
+   <div class="lang" id="lg"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+#contact p{color:var(--mut);margin:0 0 8px;max-width:50ch}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.row span{font-size:14px;color:var(--mut)}
+.row a,.row b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--coral)}
+footer{padding:24px max(5vw,16px);text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:720px){#contact .wrap{grid-template-columns:1fr}}
+</style>
+<section id="contact" class="band">
+ <div class="wrap">
+  <div>
+   <h2>Let's work together</h2>
+   <p>Looking for a role as Unreal Engine gameplay developer, technical artist or UEFN developer. Based in Flumet (Savoie, France), available for remote work and on-site roles in the Annecy and Lyon area.</p>
+  </div>
+  <div class="cbox">
+   <div class="row"><div><span>Email</span><br><a href="mailto:voliktolik1@gmail.com">voliktolik1@gmail.com</a></div><button class="copy" id="cp-mail" data-v="voliktolik1@gmail.com">Copy</button></div>
+   <div class="row"><div><span>Phone</span><br><b>+380 63 874 3530</b></div><button class="copy" id="cp-tel" data-v="+380638743530">Copy</button></div>
+  </div>
+ </div>
+</section>
+<footer>Anatolii Volik · Unreal Engine Developer &amp; Technical Artist</footer>
+
+<script>
+{
+const skills=[
+ ["Unreal Engine",["UE 5.1–5.6+","UEFN (Unreal Editor for Fortnite)","Blueprint","C++","Gameplay systems","Rapid prototyping","Sequencer","Movie Render Queue","Editor Utility Widgets","Chaos Destruction"]],
+ ["Gameplay programming",["Manager-based architecture","Event-driven systems","Interfaces & dispatchers","Gameplay tags","Data structures","State-based logic","Replication","Client/server","Network prediction"]],
+ ["Technical art",["Niagara","Niagara Fluids","Materials & instances","Dynamic materials","Procedural effects","IK Rig & Retargeter","Control Rig","Animation Blueprints","Physics Assets"]],
+ ["Optimization",["Profiling","ISM / HISM","Nanite","LODs","Draw call reduction","Tick & collision culling","Physics optimization","Texture atlasing","Niagara performance"]],
+ ["3D & animation",["Blender","Static meshes","Skeletal mesh setup","Rigging","Skin weights","Retargeting","Basic animation"]],
+ ["Post-production & tools",["After Effects","Video editing","Motion graphics","Sound integration","Gameplay capture","Perforce","Version control"]]
+];
+document.getElementById('sk').innerHTML=skills.map(([h,t])=>`<div><h3>${h}</h3><div class="tags">${t.map(x=>`<span${x.startsWith('UEFN')?' class="new"':''}>${x.replace(/&/g,'&amp;')}</span>`).join('')}</div></div>`).join('');
+const langs=[["Ukrainian","Native",100],["English","B2",70],["Polish","A1",15]];
+document.getElementById('lg').innerHTML=langs.map(([n,l,p])=>`<div><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${l}</span></div>`).join('');
+for(const b of document.querySelectorAll('.copy')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)})}
+const ns='http://www.w3.org/2000/svg';
+const cols=['#ff5a3c','#5fd3b0','#ffc93c','#6fa8ff'];
+const blocks=document.getElementById('blocks'),turrets=document.getElementById('turrets'),beams=document.getElementById('beams'),sparks=document.getElementById('sparks');
+const mk=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const grid=[];
+for(let r=0;r<4;r++)for(let c=0;c<8;c++){const x=70+c*58,y=40+r*52,ci=(r*3+c*5)%4;
+ const g=mk('g',{},blocks);
+ mk('rect',{x:x+4,y:y+6,width:46,height:40,rx:6,fill:'#0b1513',opacity:.5},g);
+ mk('rect',{x,y,width:46,height:40,rx:6,fill:cols[ci]},g);
+ mk('rect',{x,y,width:46,height:10,rx:5,fill:'#fff',opacity:.22},g);
+ grid.push({g,x:x+23,y:y+20,ci,alive:true})}
+const tx=[120,240,360,480];
+tx.forEach((x,i)=>{const g=mk('g',{},turrets);
+ mk('ellipse',{cx:x,cy:372,rx:38,ry:10,fill:'#0b1513',opacity:.45},g);
+ mk('rect',{x:x-30,y:326,width:60,height:42,rx:10,fill:'#2b4a42'},g);
+ mk('rect',{x:x-30,y:326,width:60,height:12,rx:6,fill:'#3d665b'},g);
+ mk('circle',{cx:x,cy:322,r:18,fill:cols[i]},g);
+ mk('circle',{cx:x-5,cy:316,r:6,fill:'#fff',opacity:.35},g);
+ mk('rect',{x:x-5,y:280,width:10,height:36,rx:4,fill:'#e9efe9'},g)});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function burst(b,col){for(let i=0;i<8;i++){const a=i/8*Math.PI*2,d=26+((i*7)%10);mk('circle',{cx:b.x+Math.cos(a)*d,cy:b.y+Math.sin(a)*d,r:3+(i%3),fill:col,opacity:.9},sparks)}}
+function shoot(){beams.innerHTML='';sparks.innerHTML='';
+ tx.forEach((x,i)=>{const t=grid.filter(b=>b.alive&&b.ci===i).sort((a,b)=>b.y-a.y)[0];if(!t)return;
+  mk('line',{x1:x,y1:282,x2:t.x,y2:t.y,stroke:cols[i],'stroke-width':4,'stroke-linecap':'round',opacity:.9},beams);
+  mk('line',{x1:x,y1:282,x2:t.x,y2:t.y,stroke:'#fff','stroke-width':1.5,opacity:.7},beams);
+  burst(t,cols[i]);
+  if(!still){t.alive=false;t.g.style.opacity='.12'}});
+ if(!grid.some(b=>b.alive))grid.forEach(b=>{b.alive=true;b.g.style.opacity='1'})}
+shoot();
+if(!still)setInterval(shoot,1100);
+}
+</script>
+</body>
+</html>
